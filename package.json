@@ -29,6 +29,7 @@
   "dependencies": {
     "d3-delaunay": "^6.0.2",
     "path-data-parser": "^0.1.0",
+    "svgpath": "^2.6.0",
     "xmldom": "^0.6.0"
   }
 }
