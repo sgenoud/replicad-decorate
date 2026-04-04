@@ -1,46 +1,6 @@
 import { BlueprintSketcher } from "replicad";
 import { parsePath, absolutize } from "path-data-parser";
 
-export const roundedRectangleBlueprint = ({
-  x = 0,
-  y = 0,
-  rx: inputRx = 0,
-  ry: inputRy = 0,
-  width,
-  height,
-}) => {
-  let rx = Math.min(inputRx, width / 2);
-  let ry = Math.min(inputRy, height / 2);
-
-  const withRadius = rx && ry;
-  if (!withRadius) {
-    rx = 0;
-    ry = 0;
-  }
-
-  const sk = new BlueprintSketcher([x + width / 2, y]);
-  if (rx < width / 2) {
-    sk.hLine(width / 2 - rx);
-  }
-  if (withRadius) {
-    sk.ellipse(rx, ry, rx, ry, 0, false, true);
-  }
-  if (ry < height / 2) {
-    sk.vLine(height - 2 * ry);
-  }
-  if (withRadius) {
-    sk.ellipse(-rx, ry, rx, ry, 0, false, true);
-  }
-  return sk.hLine(-width / 2 + rx).closeWithMirror();
-};
-
-export const ellipseBlueprint = ({ cx = 0, cy = 0, rx, ry }) => {
-  const sk = new BlueprintSketcher([cx - rx, cy]);
-  sk.halfEllipse(2 * rx, 0, ry, false, true);
-  sk.halfEllipse(-2 * rx, 0, ry, false, true);
-  return sk.close();
-};
-
 const parseArgs = (command, previousPoint, previousControls) => {
   let p;
   let control1 = null;
